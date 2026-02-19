@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Telegram Game</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body style="text-align:center;font-family:sans-serif">
+<h1>🎮 Моя игра</h1>
+<button onclick="score()">Набрать очко</button>
+<p id="s">0</p>
+
+<script>
+let points = 0;
+function score(){
+  points++;
+  document.getElementById("s").innerText = points;
+
+  if (window.TelegramGameProxy) {
+    TelegramGameProxy.postEvent('score', JSON.stringify({score: points}));
+  }
+}
+</script>
+</body>
+</html>
